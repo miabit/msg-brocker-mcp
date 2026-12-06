@@ -1,0 +1,49 @@
+[package]
+name = "msg-brocker-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "A self-hosted, multi-tenant Model Context Protocol gateway for messaging transports"
+
+[features]
+default = ["transport-mock"]
+transport-mock = []
+
+[dependencies]
+aes-gcm-siv = "0.12.1"
+anyhow = "1.0"
+argon2 = "0.6.0"
+async-trait = "0.1"
+axum = "0.8"
+axum-server = { version = "0.7.2", features = ["tls-rustls-no-provider"] }
+base64 = "0.23.1"
+chacha20poly1305 = "0.11.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+futures = "0.3"
+hex = "0.4"
+hkdf = "0.13.0"
+http = "1"
+qrcode = "0.14"
+rand = "0.10.4"
+redb = "5.0.1"
+rmcp = { version = "3.11.0", default-features = false, features = ["macros", "server", "transport-streamable-http-server"] }
+rpassword = "7.3"
+rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs", "prefer-post-quantum"] }
+secrecy = "0.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha3 = "0.12.0"
+subtle = "2.6"
+thiserror = "2.0"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tower-http = { version = "0.7", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2.5"
+uuid = { version = "1.12", features = ["serde", "v7"] }
+zeroize = { version = "1.8", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio-test = "0.4"
